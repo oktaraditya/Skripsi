@@ -1,0 +1,30 @@
+services:
+  camcloud:
+    command:
+      - sh
+      - '-c'
+      - >
+        apt-get update && apt-get install -y --no-install-recommends ffmpeg
+        tzdata && pip install --no-cache-dir -r requirements.txt && uvicorn
+        app.main:app --host 0.0.0.0 --port 8000
+    container_name: camcloud
+    environment:
+      DATA_DIR: /data
+      FPS: '5'
+      SEGMENT_SECONDS: '60'
+      TZ: Asia/Makassar
+    image: python:3.12-slim
+    ports:
+      - '8000:8000'
+    restart: unless-stopped
+    volumes:
+      - /mnt/TrueNAS_Pool/camcloud/code:/srv
+      - /mnt/TrueNAS_Pool/camcloud/data:/data
+    working_dir: /srv
+  tunnel:
+    command: tunnel --url http://camcloud:8000
+    container_name: camcloud-tunnel
+    depends_on:
+      - camcloud
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped

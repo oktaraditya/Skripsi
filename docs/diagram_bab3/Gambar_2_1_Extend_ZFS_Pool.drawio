@@ -1,0 +1,34 @@
+<mxfile host="Electron" agent="Antigravity">
+  <diagram id="d1" name="Gambar 2.1 Extend Storage Pool ZFS">
+    <mxGraphModel dx="1122" dy="748" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="top" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="LAPISAN ATAS: Tampilan Aplikasi Client (Storage Abstraction)&lt;br&gt;Akun Pengguna pada Aplikasi Mobile Flutter&amp;nbsp;&lt;br&gt;Hanya melihat 1 ruang simpan terpadu: &quot;Terpakai 5 GB dari Batas Kuota&quot;&lt;br&gt;(Tidak mengetahui lokasi fisik HDD &amp;amp; tidak ada menu extend kapasitas di aplikasi)" vertex="1">
+          <mxGeometry height="110" width="680" x="140" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mid" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="LAPISAN TENGAH: Abstraksi Sistem Berkas ZFS Storage Pool (zpool)&#xa;Menyatukan beberapa harddisk fisik (vdev) menjadi 1 ruang simpan logis terpadu (500 GB)&#xa;&#xa;[ Mekanisme Spanning: Data User (5 GB) otomatis terdistribusi 3 GB di HDD 1 + 2 GB di HDD 2 ]" vertex="1">
+          <mxGeometry height="120" width="720" x="120" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="hdd1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;fontStyle=1;" value="HDD 1 (250 GB)&#xa;Disk Awal Server NAS (Hampir Penuh)&#xa;Menampung Blok Data: 3 GB" vertex="1">
+          <mxGeometry height="95" width="280" x="140" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="hdd2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="HDD 2 (250 GB)&#xa;Ditambahkan Admin Saat HDD 1 Penuh&#xa;Menampung Blok Data: 2 GB" vertex="1">
+          <mxGeometry height="95" width="280" x="540" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="e_top" edge="1" parent="1" source="mid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" target="top" value="Jalur Direktori Tunggal (SMB Share / API)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_h1" edge="1" parent="1" source="hdd1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" target="mid" value="vdev 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_h2" edge="1" parent="1" source="hdd2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" target="mid" value="+ Extend Pool (vdev 2)&#xa;Zero-Downtime">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ext" edge="1" parent="1" source="hdd1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" target="hdd2" value="Extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

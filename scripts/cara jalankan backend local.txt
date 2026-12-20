@@ -1,0 +1,5 @@
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+
+cloudflared tunnel --url http://localhost:8000
+
+defragment karna disimpan 1 hdd, kalau penuh bisa di extend, kapasitas missal 5 gb, di hdd 1 bisa 3 gb di hdd 2 bisa 2 gb

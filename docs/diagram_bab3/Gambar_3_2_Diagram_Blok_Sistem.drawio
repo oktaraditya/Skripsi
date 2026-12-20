@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T22:55:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="d1" name="Gambar 3.2 Diagram Blok Sistem">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Node Fisik 1: ESP32-CAM -->
+        <mxCell id="hw_esp" value="PERANGKAT FISIK: MODUL IOT ESP32-CAM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=11;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="240" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_esp1" value="Sensor Kamera OV2640&#xa;(Akuisisi Frame JPEG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="75" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_esp2" value="Firmware ESP32-S (PlatformIO)&#xa;Smart Provisioning (SoftAP/NVS) &amp;&#xa;WebSocket Client (Wi-Fi STA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="140" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Node Fisik 2: Smartphone Android -->
+        <mxCell id="hw_app" value="PERANGKAT FISIK: SMARTPHONE ANDROID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=11;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="240" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_app1" value="Aplikasi Pemantau Flutter&#xa;- Login, Kamera &amp; Pantau Kuota&#xa;- Live Stream Viewer (WebSocket)&#xa;- Pemutar Video MP4 (Playback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="380" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_app2" value="Antarmuka Jaringan Seluler&#xa;(Wi-Fi LAN / Jaringan 4G/5G)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="472" width="210" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Node Fisik 3: Komputer Server Backend -->
+        <mxCell id="hw_be" value="PERANGKAT FISIK: KOMPUTER SERVER BACKEND (LAPTOP HOST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=11;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="40" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be_lbl" value="Lapisan Perangkat Lunak (Windows OS)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=center;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="525" y="68" width="290" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be1" value="FastAPI ASGI Server&#xa;- Endpoint Ingest (/ws/ingest)&#xa;- Relay Live Stream (/ws/stream)&#xa;- REST API, Kuota Logis &amp; Retensi FIFO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="92" width="280" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be2" value="FFmpeg Encoder&#xa;(MP4 H.264 60s + faststart)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="180" width="135" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be3" value="Basis Data SQLite&#xa;(Tabel users &amp;&#xa;Tabel cameras)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="675" y="180" width="135" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be4" value="cloudflared Daemon&#xa;(Reverse Tunnel Outbound)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="252" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be5" value="Klien Jaringan &amp; Mapped Drive SMB&#xa;(LAN Ethernet / VPN ZeroTier)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="310" width="280" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Node Fisik 4: PC Server NAS -->
+        <mxCell id="hw_nas" value="PERANGKAT FISIK: PC SERVER NAS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=11;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="40" width="300" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_nas_lbl" value="Lapisan Sistem Operasi &amp; Layanan" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=center;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="68" width="270" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_nas1" value="Sistem Operasi NAS&#xa;(TrueNAS SCALE / XigmaNAS)&#xa;Layanan Samba (SMB Port 445) &amp; Agen ZeroTier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="92" width="260" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="phy_nas_lbl" value="Lapisan Penyimpanan Fisik &amp; ZFS Pool" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=center;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="176" width="270" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="phy_nas1" value="ZFS Storage Pool (zpool / Storage Abstraction)&#xa;USB Boot OS 32 GB (Terpisah)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="200" width="260" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="phy_hdd1" value="HDD 1 (250 GB)&#xa;Pool Awal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="260" width="122" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="phy_hdd2" value="HDD 2 (Extend)&#xa;Zero-Downtime" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1228" y="260" width="122" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Node Fisik 5: Laptop Penguji (Performa NAS) -->
+        <mxCell id="hw_test" value="PERANGKAT FISIK: LAPTOP PENGUJI (BENCHMARK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=11;strokeWidth=2;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="425" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_test1" value="Perangkat Lunak Penguji (Windows 11)&#xa;DiskBoss (Uji Transfer SMB 2,5 GB)&#xa;iPerf3 Client (Uji RTT) &amp; Klien VPN ZeroTier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="460" width="260" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Komunikasi Berlabel Protokol -->
+        <mxCell id="p_esp_be" value="Aliran Frame JPEG&#xa;(WebSocket /ws/ingest via&#xa;LAN / Cloudflare WSS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.55;entryX=0;entryY=0.28;" edge="1" parent="1" source="hw_esp" target="hw_be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_app_be" value="Request REST API &amp; Auth&#xa;(HTTPS via LAN /&#xa;Cloudflare Tunnel)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.28;entryX=0;entryY=0.7;" edge="1" parent="1" source="hw_app" target="hw_be">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="392" />
+              <mxPoint x="370" y="278" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="p_be_app" value="Live Stream (WebSocket /ws/stream) &amp;&#xa;Playback MP4 (HTTP Range Request 206)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.88;entryX=1;entryY=0.72;" edge="1" parent="1" source="hw_be" target="hw_app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="339" />
+              <mxPoint x="420" y="473" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="p_be_nas_w" value="Write &amp; Hapus MP4 FIFO&#xa;(SMB Port 445: LAN /&#xa;VPN ZeroTier)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.25;entryX=0;entryY=0.28;" edge="1" parent="1" source="hw_be" target="hw_nas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_nas_be_r" value="Read Arsip MP4 Playback&#xa;(SMB Port 445: LAN /&#xa;VPN ZeroTier)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.68;entryX=1;entryY=0.62;" edge="1" parent="1" source="hw_nas" target="hw_be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_test_nas" value="Uji Transfer SMB 2,5 GB (Port 445) &amp; Latensi RTT (iPerf3 TCP/UDP)&#xa;melalui Jaringan Lokal (LAN) / VPN ZeroTier (Menembus CGNAT)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;startArrow=classic;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="hw_test" target="hw_nas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

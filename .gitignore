@@ -1,0 +1,47 @@
+# Python & Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data lokal & rahasia runtime
+data/
+**/data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.key
+.env
+.env.*
+
+# Firmware / PlatformIO / VS Code
+.pio/
+**/.pio/
+.vscode/
+
+# Flutter / Mobile
+.dart_tool/
+**/.dart_tool/
+build/
+**/build/
+.idea/
+**/.idea/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ephemeral/
+**/.symlinks/
+
+# Benchmark & OS / Office Temp Files
+benchmark_files/
+~$*
+.$*
+*.bkp
+*.tmp
+*.bak
+*.log
+Thumbs.db
+.DS_Store

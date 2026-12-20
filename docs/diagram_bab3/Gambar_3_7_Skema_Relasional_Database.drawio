@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T22:45:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="d1" name="Gambar 3.7 Skema Relasional Basis Data">
+    <mxGraphModel dx="1000" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="360" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Container -->
+        <mxCell id="db_box" value="Basis Data SQLite Server Backend (camcloud.db)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#000000;fontColor=#000000;verticalAlign=top;fontStyle=1;fontSize=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="790" height="290" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel users -->
+        <mxCell id="t_users" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="65" width="310" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users_hdr" value="users" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="65" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u_pk" value="PK  id : INTEGER (PRIMARY KEY)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;spacingLeft=10;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="97" width="310" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="u_c2" value="      username : TEXT (UNIQUE, NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="135" width="310" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u_c3" value="      pw_hash : TEXT (NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="168" width="310" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u_c4" value="      created_at : REAL (NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="201" width="310" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u_c5" value="      storage_limit_mb : INTEGER (DEFAULT 1024)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="234" width="310" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel cameras -->
+        <mxCell id="t_cams" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="470" y="65" width="320" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cams_hdr" value="cameras" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="65" width="320" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pk" value="PK  id : INTEGER (PRIMARY KEY)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;spacingLeft=10;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="97" width="320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fk" value="FK  user_id : INTEGER (REFERENCES users(id))" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;align=left;spacingLeft=10;fontStyle=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="131" width="320" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="c_c3" value="      name : TEXT (NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="168" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_c4" value="      token_hash : TEXT (UNIQUE, NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="200" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_c5" value="      created_at : REAL (NOT NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="232" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_c6" value="      last_seen : REAL (NULL)" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=left;spacingLeft=10;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="264" width="320" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi 1 : N -->
+        <mxCell id="rel" value="1 : N (memiliki)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;endArrow=ERmany;endSize=10;startSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="u_pk" target="c_fk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

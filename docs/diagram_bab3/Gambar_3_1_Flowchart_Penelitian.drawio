@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T22:45:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="d1" name="Gambar 3.1 Flowchart Penelitian">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="Mulai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="1. Analisis Kebutuhan &amp; Studi Literatur&#xa;(Identifikasi Kebutuhan Sistem, Spesifikasi Hardware &amp; Software)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="305" y="115" width="370" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="2. Perancangan Sistem&#xa;(Diagram Blok, DFD Level 0 &amp; 1, Alur FIFO, Use Case,&#xa;Skema Basis Data &amp; Antarmuka Flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="205" width="400" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="3. Implementasi Sistem&#xa;(Instalasi TrueNAS SCALE &amp; XigmaNAS, ZFS Extend Pool, ZeroTier,&#xa;Cloudflare Tunnel, Backend FastAPI/FFmpeg, ESP32-CAM &amp; Flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="300" width="420" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="4. Pengujian Sistem&#xa;(Benchmark Multi-Run DiskBoss &amp; iPerf3: LAN vs ZeroTier&#xa;&amp; Black-Box Testing Fungsionalitas Termasuk Live Stream)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="405" width="390" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="5. Evaluasi Hasil &amp; Penyusunan Kesimpulan&#xa;(Analisis Throughput, Durasi, RTT, CPU, RAM &amp; Keandalan Sistem)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="500" width="380" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Selesai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="590" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;endArrow=classic;" edge="1" parent="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

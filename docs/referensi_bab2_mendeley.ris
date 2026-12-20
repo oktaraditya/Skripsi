@@ -1,0 +1,290 @@
+TY  - JOUR
+AU  - Wijaya, Wahyu
+AU  - Panjaitan, Febriyanti
+AU  - Rizal, Syahril
+AU  - Ulfa, Maria
+PY  - 2024
+TI  - Perbandingan Kinerja Sistem Operasi Network Attached Storage: Studi Kasus Truenas dan Xigmanas
+JO  - Jurnal Indonesia : Manajemen Informatika dan Komunikasi
+VL  - 5
+IS  - 1
+SP  - 255
+EP  - 261
+DO  - 10.35870/jimik.v5i1.468
+UR  - https://doi.org/10.35870/jimik.v5i1.468
+ER  - 
+
+TY  - CONF
+AU  - Aryan, Prakash
+AU  - Shetty, Sujala Deepak
+PY  - 2024
+TI  - Designing a Secure, Scalable, and Cost-Effective Cloud Storage Solution: A Novel Approach to Data Management Using NextCloud, TrueNAS, and QEMU/KVM
+T2  - 2024 International Conference on Computational Intelligence and Network Systems (CINS)
+SP  - 1
+EP  - 8
+DO  - 10.1109/cins63881.2024.10864401
+UR  - https://doi.org/10.1109/cins63881.2024.10864401
+ER  - 
+
+TY  - CONF
+AU  - Gamess, Eric
+AU  - Hester, Graham
+PY  - 2025
+TI  - Using a Raspberry Pi as a Network-Attached Storage Device: Performance and Limitations
+T2  - Proceedings of the 2025 ACM Southeast Conference
+SP  - 67
+EP  - 77
+DO  - 10.1145/3696673.3723073
+UR  - https://doi.org/10.1145/3696673.3723073
+ER  - 
+
+TY  - JOUR
+AU  - Barovih, Guntoro
+AU  - Surahmat, Surahmat
+AU  - Febrianty, Febrianty
+PY  - 2023
+TI  - Analysis of Network Attached Storage Performance with NFS Protocol in  Integrated Business Start-Up
+JO  - Sinkron
+VL  - 8
+IS  - 3
+SP  - 1299
+EP  - 1306
+DO  - 10.33395/sinkron.v8i3.12417
+UR  - https://doi.org/10.33395/sinkron.v8i3.12417
+ER  - 
+
+TY  - JOUR
+AU  - Kencana, Kasyfi Gandar
+AU  - Darmastuti, Darmastuti
+AU  - Candra, Robby
+AU  - Rasjid, Hasma
+PY  - 2023
+TI  - RANCANG BANGUN NAS (NETWORK ATTACHED STORAGE) DENGAN SISTEM SECURITY KAMERA BERBASIS RASPBERRY
+JO  - JIKA (Jurnal Informatika)
+VL  - 7
+IS  - 2
+SP  - 148
+DO  - 10.31000/jika.v7i2.7466
+UR  - https://doi.org/10.31000/jika.v7i2.7466
+ER  - 
+
+TY  - JOUR
+AU  - Amnur, Hidra
+AU  - Putri, Widya Amda
+PY  - 2025
+TI  - Zerotier Pada Home Server Menggunakan Sistem Operasi CasaOS
+JO  - JITSI : Jurnal Ilmiah Teknologi Sistem Informasi
+VL  - 6
+IS  - 2
+SP  - 163
+EP  - 169
+DO  - 10.62527/jitsi.6.2.467
+UR  - https://doi.org/10.62527/jitsi.6.2.467
+ER  - 
+
+TY  - JOUR
+AU  - Jaisudthi, Pratchaya
+AU  - Sridee, Pachara Threerapat
+AU  - Phungkoed, Natthakran
+AU  - Srisuk, Kanyaphak
+AU  - Phueaknumpol, Vasupon
+PY  - 2025
+TI  - Comparative Study of Modern VPN Solutions: Impact of Cloudflare, ZeroTier, and WireGuard on Network and Server Performance
+JO  - Engineering and Technology Horizons
+VL  - 42
+IS  - 2
+DO  - 10.55003/eth.420203
+UR  - https://doi.org/10.55003/eth.420203
+ER  - 
+
+TY  - JOUR
+AU  - Anyam, Joel
+AU  - Singh, Rajiv Ranjan
+AU  - Larijani, Hadi
+AU  - Philip, Anand
+PY  - 2025
+TI  - Empirical Performance Analysis of WireGuard vs. OpenVPN in Cloud and Virtualised Environments Under Simulated Network Conditions
+JO  - Computers
+VL  - 14
+IS  - 8
+SP  - 326
+DO  - 10.3390/computers14080326
+UR  - https://doi.org/10.3390/computers14080326
+ER  - 
+
+TY  - JOUR
+AU  - Gentile, Antonio Francesco
+AU  - Macrì, Davide
+AU  - De Rango, Floriano
+AU  - Tropea, Mauro
+AU  - Greco, Emilio
+PY  - 2022
+TI  - A VPN Performances Analysis of Constrained Hardware Open Source Infrastructure Deploy in IoT Environment
+JO  - Future Internet
+VL  - 14
+IS  - 9
+SP  - 264
+DO  - 10.3390/fi14090264
+UR  - https://doi.org/10.3390/fi14090264
+ER  - 
+
+TY  - JOUR
+AU  - Putra, Theovan Gracia Stefana
+AU  - Widiasari, Indrastanti R
+PY  - 2022
+TI  - Rancangan Virtual Private Server Pada Kantor Kelurahan Menggunakan ZeroTier
+JO  - Building of Informatics, Technology and Science (BITS)
+VL  - 4
+IS  - 2
+SP  - 352
+EP  - 360
+DO  - 10.47065/bits.v4i2.1810
+UR  - https://doi.org/10.47065/bits.v4i2.1810
+ER  - 
+
+TY  - JOUR
+AU  - Hercog, Darko
+AU  - Lerher, Tone
+AU  - Truntič, Mitja
+AU  - Težak, Oto
+PY  - 2023
+TI  - Design and Implementation of ESP32-Based IoT Devices
+JO  - Sensors
+VL  - 23
+IS  - 15
+SP  - 6739
+DO  - 10.3390/s23156739
+UR  - https://doi.org/10.3390/s23156739
+ER  - 
+
+TY  - JOUR
+AU  - Chang, Yeong-Hwa
+AU  - Wu, Feng-Chou
+AU  - Lin, Hung-Wei
+PY  - 2025
+TI  - Design and Implementation of ESP32-Based Edge Computing for Object Detection
+JO  - Sensors
+VL  - 25
+IS  - 6
+SP  - 1656
+DO  - 10.3390/s25061656
+UR  - https://doi.org/10.3390/s25061656
+ER  - 
+
+TY  - JOUR
+AU  - Saputro, Muhammad Farhan Alghifari Chaniago
+AU  - Hadiyoso, Sugondo
+AU  - Irawati, Indrarini Dyah
+PY  - 2026
+TI  - Real-Time Hand Gesture-Based Virtual Mouse System  Using ESP32-CAM and OpenCV
+JO  - Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)
+VL  - 10
+IS  - 1
+SP  - 53
+EP  - 61
+DO  - 10.29207/resti.v10i1.6609
+UR  - https://doi.org/10.29207/resti.v10i1.6609
+ER  - 
+
+TY  - JOUR
+AU  - Wibawa, Kadek Suar
+AU  - Wiranatha, A.A. Ketut Agung Cahyawan
+AU  - Saputra, I Made Agus Guna
+PY  - 2024
+TI  - Manajemen Pertukaran Data Antar Kendaraan Menerapkan Protokol CoAP
+JO  - TEMATIK
+VL  - 11
+IS  - 2
+SP  - 182
+EP  - 188
+DO  - 10.38204/tematik.v11i2.2085
+UR  - https://doi.org/10.38204/tematik.v11i2.2085
+ER  - 
+
+TY  - JOUR
+AU  - Luc, Pham Van
+AU  - Phuong, Hoang Thu
+AU  - Phuong, Tran Huy
+AU  - Thanh, Hoang Xuan
+AU  - Sang, Thai Doan
+PY  - 2026
+TI  - Integrating the MKV Block Cipher into the ZFS File System
+JO  - Journal of Science and Technology on Information Security
+VL  - 2
+IS  - 28
+SP  - 80
+EP  - 88
+DO  - 10.54654/isj.v2i28.6405
+UR  - https://doi.org/10.54654/isj.v2i28.6405
+ER  - 
+
+TY  - JOUR
+AU  - Farchani, Saofikh Bagus
+AU  - Hermanto, Nandang
+AU  - Kusuma, Bagus Adhi
+PY  - 2025
+TI  - IMPLEMENTASI REST API DALAM PENGEMBANGAN BACKEND INVENTORY PEMINJAMAN
+JO  - JIPI (Jurnal Ilmiah Penelitian dan Pembelajaran Informatika)
+VL  - 10
+IS  - 2
+SP  - 1404
+EP  - 1413
+DO  - 10.29100/jipi.v10i2.6249
+UR  - https://doi.org/10.29100/jipi.v10i2.6249
+ER  - 
+
+TY  - JOUR
+AU  - Widyaningtyas, Santika
+AU  - Wahyono, Teguh
+PY  - 2024
+TI  - IMPLEMENTASI REST API MENGGUNAKAN RETROFIT PADA APLIKASI MONITORING GROOMING BERBASIS ANDROID
+JO  - IT-Explore: Jurnal Penerapan Teknologi Informasi dan Komunikasi
+VL  - 3
+IS  - 2
+SP  - 147
+EP  - 161
+DO  - 10.24246/itexplore.v3i2.2024.pp147-161
+UR  - https://doi.org/10.24246/itexplore.v3i2.2024.pp147-161
+ER  - 
+
+TY  - JOUR
+AU  - Suharyadi, Thoriq Nadaghoist
+AU  - Tedyyana, Agus
+PY  - 2025
+TI  - Rancang Bangun Network Attached Storage Menggunakan Set Top Box Sebagai Penyimpanan Terpusat
+JO  - Techno.Com
+VL  - 24
+IS  - 2
+SP  - 306
+EP  - 319
+DO  - 10.62411/tc.v24i2.12545
+UR  - https://doi.org/10.62411/tc.v24i2.12545
+ER  - 
+
+TY  - JOUR
+AU  - Sasongko, Hariyo
+AU  - Hadiwandra, T Yudi
+PY  - 2022
+TI  - Cloud-Based NAS (Network Attached Storage) Analysis as an Infrastructure as A Service (IAAS) Using Open Source NAS4FREE and Owncloud
+JO  - IT Journal Research and Development
+VL  - 6
+IS  - 2
+SP  - 83
+EP  - 97
+DO  - 10.25299/itjrd.2022.5712
+UR  - https://doi.org/10.25299/itjrd.2022.5712
+ER  - 
+
+TY  - JOUR
+AU  - Ramadhani, Ika Magfiroh
+AU  - Sulaksono, Danang Haryo
+PY  - 2023
+TI  - Implementasi Arsitektur Client Server pada Video Streaming untuk Pembelajaran Bahasa Inggris
+JO  - KERNEL: Jurnal Riset Inovasi Bidang Informatika dan Pendidikan Informatika
+VL  - 4
+IS  - 2
+SP  - 128
+EP  - 135
+DO  - 10.31284/j.kernel.2023.v4i2.7543
+UR  - https://doi.org/10.31284/j.kernel.2023.v4i2.7543
+ER  - 

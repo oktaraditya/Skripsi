@@ -1,0 +1,11 @@
+services:
+  camcloud:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      SEGMENT_SECONDS: "600"
+      FPS: "5"
+    volumes:
+      - ./data:/data
