@@ -37,19 +37,27 @@ def create_access_token(user_id: int) -> str:
     return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
 
 
+def user_by_token(token: str) -> dict | None:
+    """Verifikasi JWT dan kembalikan data pengguna atau None jika tidak valid."""
+    if not token:
+        return None
+    try:
+        data = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+        user_id = int(data["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        return None
+    with conn() as c:
+        row = c.execute("SELECT id, username FROM users WHERE id=?", (user_id,)).fetchone()
+    return dict(row) if row is not None else None
+
+
 def current_user(cred: HTTPAuthorizationCredentials | None = Depends(_bearer)):
     if cred is None:
         raise HTTPException(401, "Perlu login")
-    try:
-        data = jwt.decode(cred.credentials, SECRET_KEY, algorithms=["HS256"])
-        user_id = int(data["sub"])
-    except (jwt.PyJWTError, KeyError, ValueError):
-        raise HTTPException(401, "Token tidak valid atau kedaluwarsa")
-    with conn() as c:
-        row = c.execute("SELECT id, username FROM users WHERE id=?", (user_id,)).fetchone()
-    if row is None:
-        raise HTTPException(401, "Pengguna tidak ditemukan")
-    return dict(row)
+    user = user_by_token(cred.credentials)
+    if user is None:
+        raise HTTPException(401, "Token tidak valid atau kedaluwarsa atau pengguna tidak ditemukan")
+    return user
 
 
 # ---- token kamera ----

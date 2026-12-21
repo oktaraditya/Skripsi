@@ -41,9 +41,9 @@ if not exist "%DEST_DIR%" (
     exit /b 1
 )
 
-echo [2/3] Menyalin file backend terbaru (FIFO, Kuota, Faststart, 60s) ke TrueNAS...
-xcopy /E /I /Y "%~dp0camcloud-backend\app" "%DEST_DIR%\app"
-copy /Y "%~dp0camcloud-backend\requirements.txt" "%DEST_DIR%\requirements.txt"
+echo [2/3] Menyalin file backend terbaru (FIFO, Kuota, Faststart, 60s, Live Stream) ke TrueNAS...
+xcopy /E /I /Y "%~dp0..\backend\app" "%DEST_DIR%\app"
+copy /Y "%~dp0..\backend\requirements.txt" "%DEST_DIR%\requirements.txt"
 
 echo.
 echo ============================================================

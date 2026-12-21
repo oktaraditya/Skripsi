@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../models/camera.dart';
 import '../services/api_service.dart';
+import 'live_stream_screen.dart';
 import 'login_screen.dart';
 import 'recordings_screen.dart';
 import 'server_config_dialog.dart';
@@ -487,102 +488,167 @@ class _CameraListScreenState extends State<CameraListScreen> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: ListTile(
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 8,
-                              ),
-                              leading: Stack(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 24,
-                                    backgroundColor: cam.online
-                                        ? Colors.teal.shade50
-                                        : Colors.grey.shade200,
-                                    child: Icon(
-                                      Icons.videocam_rounded,
-                                      color: cam.online ? Colors.teal : Colors.grey,
-                                      size: 28,
-                                    ),
-                                  ),
-                                  Positioned(
-                                    right: 0,
-                                    bottom: 0,
-                                    child: Container(
-                                      width: 12,
-                                      height: 12,
-                                      decoration: BoxDecoration(
-                                        color: cam.online ? Colors.green : Colors.grey,
-                                        shape: BoxShape.circle,
-                                        border: Border.all(color: Colors.white, width: 2),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              title: Text(
-                                cam.name,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              subtitle: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const SizedBox(height: 4),
-                                  Row(
+                            child: Column(
+                              children: [
+                                ListTile(
+                                  contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+                                  leading: Stack(
                                     children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 6,
-                                          vertical: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: cam.online
-                                              ? Colors.green.shade50
-                                              : Colors.grey.shade200,
-                                          borderRadius: BorderRadius.circular(4),
-                                        ),
-                                        child: Text(
-                                          cam.online ? 'ONLINE' : 'OFFLINE',
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.bold,
-                                            color: cam.online ? Colors.green.shade800 : Colors.grey.shade700,
-                                          ),
+                                      CircleAvatar(
+                                        radius: 24,
+                                        backgroundColor: cam.online
+                                            ? Colors.teal.shade50
+                                            : Colors.grey.shade200,
+                                        child: Icon(
+                                          Icons.videocam_rounded,
+                                          color: cam.online ? Colors.teal : Colors.grey,
+                                          size: 28,
                                         ),
                                       ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        _formatLastSeen(cam.lastSeen),
-                                        style: TextStyle(
-                                          fontSize: 11,
-                                          color: Colors.grey.shade600,
+                                      Positioned(
+                                        right: 0,
+                                        bottom: 0,
+                                        child: Container(
+                                          width: 12,
+                                          height: 12,
+                                          decoration: BoxDecoration(
+                                            color: cam.online ? Colors.green : Colors.grey,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(color: Colors.white, width: 2),
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                ],
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(Icons.delete_outline, color: Colors.redAccent, size: 22),
+                                  title: Text(
+                                    cam.name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  subtitle: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: cam.online
+                                                  ? Colors.green.shade50
+                                                  : Colors.grey.shade200,
+                                              borderRadius: BorderRadius.circular(4),
+                                            ),
+                                            child: Text(
+                                              cam.online ? 'ONLINE' : 'OFFLINE',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.bold,
+                                                color: cam.online
+                                                    ? Colors.green.shade800
+                                                    : Colors.grey.shade700,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Flexible(
+                                            child: Text(
+                                              _formatLastSeen(cam.lastSeen),
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                color: Colors.grey.shade600,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  trailing: IconButton(
+                                    icon: const Icon(
+                                      Icons.delete_outline,
+                                      color: Colors.redAccent,
+                                      size: 22,
+                                    ),
                                     tooltip: 'Hapus Kamera',
                                     onPressed: () => _confirmDeleteCamera(cam),
                                   ),
-                                  const Icon(Icons.chevron_right, color: Colors.grey),
-                                ],
-                              ),
-                              onTap: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (_) => RecordingsScreen(camera: cam),
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => RecordingsScreen(camera: cam),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: OutlinedButton.icon(
+                                          onPressed: () {
+                                            Navigator.of(context).push(
+                                              MaterialPageRoute(
+                                                builder: (_) => LiveStreamScreen(camera: cam),
+                                              ),
+                                            );
+                                          },
+                                          icon: Icon(
+                                            Icons.sensors,
+                                            size: 16,
+                                            color: cam.online ? Colors.red.shade700 : Colors.teal,
+                                          ),
+                                          label: const Text(
+                                            'Live Stream',
+                                            style: TextStyle(fontSize: 12),
+                                          ),
+                                          style: OutlinedButton.styleFrom(
+                                            foregroundColor: cam.online
+                                                ? Colors.red.shade700
+                                                : Colors.teal,
+                                            side: BorderSide(
+                                              color: cam.online
+                                                  ? Colors.red.shade200
+                                                  : Colors.teal.shade200,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(vertical: 8),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.of(context).push(
+                                              MaterialPageRoute(
+                                                builder: (_) => RecordingsScreen(camera: cam),
+                                              ),
+                                            );
+                                          },
+                                          icon: const Icon(Icons.video_library_outlined, size: 16),
+                                          label: const Text(
+                                            'Lihat Rekaman',
+                                            style: TextStyle(fontSize: 12),
+                                          ),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: Colors.teal,
+                                            foregroundColor: Colors.white,
+                                            elevation: 0,
+                                            padding: const EdgeInsets.symmetric(vertical: 8),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                );
-                              },
+                                ),
+                              ],
                             ),
                           );
                         },

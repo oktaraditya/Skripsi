@@ -16,10 +16,10 @@ from . import recorder
 from .config import (ALLOW_REGISTRATION, DATA_DIR, FFMPEG_BIN, FPS, IDLE_TIMEOUT,
                      MAX_FRAME_BYTES, SEGMENT_SECONDS)
 from .db import conn, init_db
-from .recorder import Recorder
+from .recorder import Recorder, live_hub
 from .security import (camera_by_token, create_access_token, current_user,
                        hash_password, hash_token, new_device_token,
-                       verify_password)
+                       user_by_token, verify_password)
 
 log = logging.getLogger("camcloud")
 logging.basicConfig(level=logging.INFO)
@@ -345,6 +345,7 @@ async def ingest(ws: WebSocket):
     rec = Recorder(cam_dir(cam["user_id"], cam["id"]))
     await rec.start()
     recorder.active_cameras.add(cam["id"])
+    live_hub.publish_status(cam["id"], True)
     touch(cam["id"])
     log.info("kamera %s (%s) tersambung", cam["id"], cam["name"])
     frames, dropped, last_touch = 0, 0, time.monotonic()
@@ -366,6 +367,7 @@ async def ingest(ws: WebSocket):
             t_rx = time.monotonic()
             max_gap = max(max_gap, t_rx - last_rx)  # jeda terpanjang antar frame yang diterima
             last_rx = t_rx
+            live_hub.publish_frame(cam["id"], data)
             await rec.write(data)
             max_write = max(max_write, time.monotonic() - t_rx)  # waktu terlama menulis ke ffmpeg
             bytes_total += len(data)
@@ -381,6 +383,7 @@ async def ingest(ws: WebSocket):
         reason = f"error: {e!r}"
     finally:
         recorder.active_cameras.discard(cam["id"])
+        live_hub.publish_status(cam["id"], False)
         await rec.stop()
         touch(cam["id"])
         dur = time.monotonic() - t_start
@@ -390,3 +393,61 @@ async def ingest(ws: WebSocket):
                  bytes_total / 1024 / max(dur, 0.1), max_gap, max_write * 1000, reason)
         # Poin 2 Revisi Dosen: Terapkan kuota penyimpanan dan auto-delete file terlama jika penuh
         enforce_user_storage_limit(cam["user_id"])
+
+
+@app.websocket("/ws/stream/{cam_id}")
+async def stream_camera(ws: WebSocket, cam_id: int):
+    """WebSocket Frame Relay: meneruskan salinan frame JPEG kamera ke aplikasi pemantau."""
+    auth_header = ws.headers.get("authorization") or ""
+    token = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ws.query_params.get("token")
+    user = user_by_token(token) if token else None
+    if user is None:
+        await ws.close(code=4401)
+        return
+
+    with conn() as c:
+        row = c.execute(
+            "SELECT id, name FROM cameras WHERE id=? AND user_id=?", (cam_id, user["id"])
+        ).fetchone()
+    if row is None:
+        await ws.close(code=4404)
+        return
+
+    await ws.accept()
+    queue = live_hub.subscribe(cam_id)
+    recv_task: asyncio.Task | None = None
+    send_task: asyncio.Task | None = None
+    try:
+        online = cam_id in recorder.active_cameras
+        await ws.send_json({"type": "status", "camera_id": cam_id, "online": online})
+        if online:
+            latest = live_hub.get_latest(cam_id)
+            if latest:
+                await ws.send_bytes(latest)
+
+        recv_task = asyncio.create_task(ws.receive())
+        send_task = asyncio.create_task(queue.get())
+        while True:
+            done, _ = await asyncio.wait(
+                {recv_task, send_task},
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+            if recv_task in done:
+                msg = recv_task.result()
+                if msg["type"] == "websocket.disconnect":
+                    break
+                recv_task = asyncio.create_task(ws.receive())
+            if send_task in done:
+                kind, payload = send_task.result()
+                if kind == "bytes":
+                    await ws.send_bytes(payload)  # type: ignore[arg-type]
+                else:
+                    await ws.send_text(payload)  # type: ignore[arg-type]
+                send_task = asyncio.create_task(queue.get())
+    except Exception:
+        pass
+    finally:
+        for t in (recv_task, send_task):
+            if t is not None and not t.done():
+                t.cancel()
+        live_hub.unsubscribe(cam_id, queue)

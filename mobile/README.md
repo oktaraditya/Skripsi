@@ -30,4 +30,4 @@ flutter build apk --release
 2. Tekan **Uji Koneksi** untuk memastikan endpoint `/api/health` merespons normal, lalu tekan **Simpan**.
 3. Lakukan **Daftar** akun baru atau **Masuk** menggunakan akun yang sudah dibuat.
 4. Di halaman daftar kamera, tekan **+ Tambah Kamera** untuk membuat kamera baru dan menyalin **`X-Device-Token`** yang akan dimasukkan pada portal setup ESP32-CAM (`CamCloud-Setup`).
-5. Pilih kamera untuk melihat daftar segmen MP4 berdurasi 60 detik dan memutar rekaman, atau buka menu **Kuota** untuk memantau penggunaan ruang simpan logis dan batas kuota akun.
+5. Pilih tombol **Live Stream** pada kartu kamera untuk memantau siaran langsung *real-time* via WebSocket (`/ws/stream`), atau tekan **Lihat Rekaman** untuk memutar arsip segmen MP4 berdurasi 60 detik, dan buka menu **Kuota** untuk memantau penggunaan ruang simpan logis dan batas kuota akun.

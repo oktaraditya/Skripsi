@@ -51,12 +51,16 @@ Folder `data\` dibuat otomatis (database, kunci rahasia, dan rekaman).
 
 | Metode | Path | Keterangan |
 |---|---|---|
+| GET | `/api/health` | Cek status layanan backend |
 | POST | `/api/register`, `/api/login` | Akun; login mengembalikan token (berlaku 72 jam) |
 | POST/GET | `/api/cameras` | Tambah kamera (mengembalikan token kamera) / daftar kamera |
+| DELETE | `/api/cameras/{id}` | Hapus kamera (saat kamera offline) |
+| GET/PUT | `/api/user/storage`, `/api/user/storage/limit` | Status kuota logis & retensi FIFO / ubah batas kuota |
 | GET | `/api/cameras/{id}/recordings` | Daftar rekaman milik kamera itu |
 | GET | `/api/cameras/{id}/recordings/{nama}` | Unduh/putar rekaman (mendukung Range) |
 | POST | `/api/device/handshake` | Kamera memeriksa token sebelum mengirim (header `X-Device-Token`) |
 | WS | `/ws/ingest` | Kamera mengirim satu frame JPEG per pesan biner (header `X-Device-Token`, atau `?token=`) |
+| WS | `/ws/stream/{id}` | WebSocket Frame Relay untuk *live streaming* JPEG biner ke aplikasi pemantau (JWT Bearer / `?token=`) |
 
 ## Pengaturan (environment variable)
 

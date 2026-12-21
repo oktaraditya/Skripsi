@@ -4,6 +4,7 @@ Memakai subprocess biasa (bukan asyncio subprocess) supaya jalan juga di Windows
 Mendukung penyimpanan lokal maupun Network Share (UNC path / Mapped Drive).
 """
 import asyncio
+import json
 import logging
 import os
 import shutil
@@ -17,6 +18,58 @@ log = logging.getLogger("camcloud.recorder")
 
 # id kamera yang sedang mengirim (dipakai untuk status online)
 active_cameras: set[int] = set()
+
+
+class StreamHub:
+    """Broker in-memory non-blocking untuk WebSocket Frame Relay ke klien penonton."""
+
+    def __init__(self, max_queue: int = 2):
+        self._subscribers: dict[int, set[asyncio.Queue]] = {}
+        self._latest_frames: dict[int, bytes] = {}
+        self._max_queue = max_queue
+
+    def subscribe(self, cam_id: int) -> asyncio.Queue:
+        q: asyncio.Queue = asyncio.Queue(maxsize=self._max_queue)
+        self._subscribers.setdefault(cam_id, set()).add(q)
+        return q
+
+    def unsubscribe(self, cam_id: int, q: asyncio.Queue):
+        subs = self._subscribers.get(cam_id)
+        if not subs:
+            return
+        subs.discard(q)
+        if not subs:
+            self._subscribers.pop(cam_id, None)
+
+    def _push(self, q: asyncio.Queue, item: tuple[str, bytes | str]):
+        # Jika antrean penuh, buang pesan terlama agar latensi live tetap rendah dan ingest tidak terblokir
+        if q.full():
+            try:
+                q.get_nowait()
+            except asyncio.QueueEmpty:
+                pass
+        try:
+            q.put_nowait(item)
+        except asyncio.QueueFull:
+            pass
+
+    def publish_frame(self, cam_id: int, frame: bytes):
+        self._latest_frames[cam_id] = frame
+        for q in list(self._subscribers.get(cam_id, ())):
+            self._push(q, ("bytes", frame))
+
+    def publish_status(self, cam_id: int, online: bool):
+        if not online:
+            self._latest_frames.pop(cam_id, None)
+        payload = json.dumps({"type": "status", "camera_id": cam_id, "online": online})
+        for q in list(self._subscribers.get(cam_id, ())):
+            self._push(q, ("text", payload))
+
+    def get_latest(self, cam_id: int) -> bytes | None:
+        return self._latest_frames.get(cam_id)
+
+
+live_hub = StreamHub()
 
 
 class Recorder:

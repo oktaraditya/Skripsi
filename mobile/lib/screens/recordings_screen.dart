@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/camera.dart';
 import '../models/recording.dart';
 import '../services/api_service.dart';
+import 'live_stream_screen.dart';
 import 'video_player_screen.dart';
 
 class RecordingsScreen extends StatefulWidget {
@@ -109,6 +110,17 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
         backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.sensors),
+            tooltip: 'Buka Live Stream',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => LiveStreamScreen(camera: widget.camera),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'Segarkan',

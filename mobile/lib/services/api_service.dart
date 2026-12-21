@@ -232,6 +232,17 @@ class ApiService {
     return '$baseUrl/api/cameras/$camId/recordings/$fileName';
   }
 
+  static String getLiveStreamWsUrl(String baseUrl, int camId) {
+    final clean = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    if (clean.startsWith('https://')) {
+      return 'wss://${clean.substring(8)}/ws/stream/$camId';
+    }
+    if (clean.startsWith('http://')) {
+      return 'ws://${clean.substring(7)}/ws/stream/$camId';
+    }
+    return 'ws://$clean/ws/stream/$camId';
+  }
+
   // ---------- Manajemen Storage (Revisi Dosen) ----------
   static Future<UserStorageModel> getStorageInfo() async {
     final baseUrl = await getServerUrl();
