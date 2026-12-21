@@ -265,31 +265,8 @@ class _StorageManagementScreenState extends State<StorageManagementScreen> {
               'Alokasi ruang simpan dikelola secara terpusat oleh server NAS melalui ZFS Storage Pool. Penyimpanan fisik dapat diperluas (extend pool) tanpa mempengaruhi akses data pengguna.',
               style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[700], height: 1.4),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                _buildInfoBadge('Status: Normal', Colors.green),
-                const SizedBox(width: 8),
-                _buildInfoBadge('Storage: ZFS Pool', Colors.teal),
-              ],
-            ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildInfoBadge(String label, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withOpacity(0.3)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: color),
       ),
     );
   }

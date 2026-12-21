@@ -323,32 +323,43 @@ class _CameraListScreenState extends State<CameraListScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: Colors.teal.withOpacity(0.25),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
+            color: Colors.teal.withValues(alpha: 0.25),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           onTap: () {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const StorageManagementScreen()),
             );
           },
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                Icon(Icons.pie_chart_outline_rounded, color: Colors.white, size: 28),
-                SizedBox(width: 14),
-                Expanded(
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.storage_rounded,
+                    color: Colors.white,
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -371,7 +382,7 @@ class _CameraListScreenState extends State<CameraListScreen> {
                     ],
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 14),
+                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 14),
               ],
             ),
           ),
@@ -395,16 +406,6 @@ class _CameraListScreenState extends State<CameraListScreen> {
         backgroundColor: Colors.teal,
         foregroundColor: Colors.white,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.pie_chart_outline_rounded),
-            tooltip: 'Kapasitas & Manajemen Penyimpanan',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const StorageManagementScreen()),
-              );
-            },
-          ),
           IconButton(
             icon: const Icon(Icons.dns_rounded),
             tooltip: 'Pengaturan Server',
