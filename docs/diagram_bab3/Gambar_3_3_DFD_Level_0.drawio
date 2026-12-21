@@ -1,46 +1,43 @@
-<mxfile host="app.diagrams.net" modified="2026-12-20T22:55:00.000Z" agent="Antigravity" version="24.0.0">
+<mxfile host="app.diagrams.net" modified="2026-12-21T23:45:00.000Z" agent="Antigravity" version="24.0.0">
   <diagram id="d1" name="Gambar 3.3 DFD Level 0">
-    <mxGraphModel dx="1260" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="520" math="0" shadow="0">
+    <mxGraphModel dx="1260" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="500" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- Entitas Eksternal -->
         <mxCell id="ent_esp" value="Perangkat IoT&#xa;ESP32-CAM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.8;" vertex="1" parent="1">
-          <mxGeometry x="35" y="65" width="160" height="75" as="geometry" />
+          <mxGeometry x="35" y="60" width="165" height="75" as="geometry" />
         </mxCell>
         <mxCell id="ent_usr" value="Pengguna&#xa;(Aplikasi Mobile Flutter)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.8;" vertex="1" parent="1">
-          <mxGeometry x="35" y="330" width="170" height="75" as="geometry" />
+          <mxGeometry x="35" y="325" width="175" height="75" as="geometry" />
         </mxCell>
         <mxCell id="ent_adm" value="Administrator NAS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.8;" vertex="1" parent="1">
-          <mxGeometry x="1030" y="195" width="165" height="75" as="geometry" />
+          <mxGeometry x="1030" y="190" width="165" height="75" as="geometry" />
         </mxCell>
 
-        <!-- Proses Pusat 0.0 (Notasi Gane & Sarson) -->
-        <mxCell id="p0" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" vertex="1" parent="1">
-          <mxGeometry x="505" y="150" width="240" height="165" as="geometry" />
+        <!-- Proses Pusat 0.0 (Notasi Gane & Sarson: rounded rectangle + garis pemisah horizontal) -->
+        <mxCell id="p0" value="0.0" style="swimlane;rounded=1;arcSize=12;startSize=30;swimlaneLine=1;whiteSpace=wrap;html=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.8;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="495" y="145" width="250" height="165" as="geometry" />
         </mxCell>
-        <mxCell id="p0_num" value="0.0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="505" y="150" width="240" height="32" as="geometry" />
-        </mxCell>
-        <mxCell id="p0_lbl" value="Sistem Penyimpanan Terpusat&#xa;dan Pemantauan Video IoT&#xa;CamCloud NAS ZFS" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=center;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="515" y="202" width="220" height="80" as="geometry" />
+        <mxCell id="p0_lbl" value="Sistem Penyimpanan Terpusat&#xa;dan Pemantauan Video IoT&#xa;CamCloud NAS ZFS" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;" vertex="1" parent="p0">
+          <mxGeometry x="10" y="35" width="230" height="120" as="geometry" />
         </mxCell>
 
         <!-- Aliran Data ESP32-CAM <-> 0.0 -->
         <mxCell id="df1" value="Token Perangkat &amp;&#xa;Aliran Frame JPEG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.28;entryX=0;entryY=0.22;" edge="1" parent="1" source="ent_esp" target="p0">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="370" y="86" />
-              <mxPoint x="370" y="186" />
+              <mxPoint x="370" y="81" />
+              <mxPoint x="370" y="181" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="df2" value="Status Handshake &amp; Sesi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.42;entryX=1;entryY=0.72;" edge="1" parent="1" source="p0" target="ent_esp">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="295" y="219" />
-              <mxPoint x="295" y="119" />
+              <mxPoint x="295" y="214" />
+              <mxPoint x="295" y="114" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -49,26 +46,31 @@
         <mxCell id="df3" value="Data Akun, Kamera, Permintaan&#xa;Live Stream &amp; Playback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.25;entryX=0;entryY=0.68;" edge="1" parent="1" source="ent_usr" target="p0">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="310" y="349" />
-              <mxPoint x="310" y="262" />
+              <mxPoint x="310" y="344" />
+              <mxPoint x="310" y="257" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="df4" value="Live Stream JPEG, Video Playback MP4,&#xa;Daftar Rekaman &amp; Info Kuota FIFO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.88;entryX=1;entryY=0.76;" edge="1" parent="1" source="p0" target="ent_usr">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="390" y="295" />
-              <mxPoint x="390" y="387" />
+              <mxPoint x="395" y="290" />
+              <mxPoint x="395" y="382" />
             </Array>
           </mxGeometry>
         </mxCell>
 
         <!-- Aliran Data Admin NAS <-> 0.0 -->
-        <mxCell id="df5" value="Konfigurasi Pool ZFS,&#xa;Kuota &amp; Extend HDD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.28;entryX=1;entryY=0.4;" edge="1" parent="1" source="ent_adm" target="p0">
+        <mxCell id="df5" value="Konfigurasi Pool ZFS,&#xa;Kuota &amp; Extend HDD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.25;entryX=1;entryY=0.38;" edge="1" parent="1" source="ent_adm" target="p0">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="df6" value="Status Kapasitas Storage Pool&#xa;&amp; Layanan NAS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.7;entryX=0;entryY=0.72;" edge="1" parent="1" source="p0" target="ent_adm">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="df6" value="Status Kapasitas Storage Pool&#xa;&amp; Layanan NAS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#000000;fontColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="p0" target="ent_adm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="269" />
+              <mxPoint x="885" y="246" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
