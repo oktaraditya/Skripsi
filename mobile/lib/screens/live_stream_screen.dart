@@ -29,6 +29,7 @@ class _LiveStreamScreenState extends State<LiveStreamScreen> {
   double _currentFps = 0.0;
   int _fpsFrames = 0;
   Timer? _fpsTimer;
+  bool _isFullscreen = false;
 
   @override
   void initState() {
@@ -191,6 +192,13 @@ class _LiveStreamScreenState extends State<LiveStreamScreen> {
         foregroundColor: Colors.white,
         actions: [
           IconButton(
+            icon: Icon(_isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen),
+            tooltip: _isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh',
+            onPressed: () {
+              setState(() => _isFullscreen = !_isFullscreen);
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'Hubungkan Ulang',
             onPressed: _connectStream,
@@ -249,11 +257,14 @@ class _LiveStreamScreenState extends State<LiveStreamScreen> {
                           InteractiveViewer(
                             minScale: 1.0,
                             maxScale: 4.0,
-                            child: Center(
+                            child: SizedBox.expand(
                               child: Image.memory(
                                 _currentFrame!,
+                                width: double.infinity,
+                                height: double.infinity,
                                 gaplessPlayback: true,
                                 fit: BoxFit.contain,
+                                filterQuality: FilterQuality.medium,
                               ),
                             ),
                           ),
@@ -273,6 +284,24 @@ class _LiveStreamScreenState extends State<LiveStreamScreen> {
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 12,
+                            right: 12,
+                            child: Material(
+                              color: Colors.black54,
+                              borderRadius: BorderRadius.circular(20),
+                              child: IconButton(
+                                icon: Icon(
+                                  _isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
+                                  color: Colors.white,
+                                ),
+                                tooltip: _isFullscreen ? 'Tampilkan Panel' : 'Perbesar Tampilan',
+                                onPressed: () {
+                                  setState(() => _isFullscreen = !_isFullscreen);
+                                },
                               ),
                             ),
                           ),
@@ -328,7 +357,8 @@ class _LiveStreamScreenState extends State<LiveStreamScreen> {
           ),
 
           // Panel informasi aliran live & tombol navigasi
-          Container(
+          if (!_isFullscreen)
+            Container(
             color: Colors.white,
             padding: const EdgeInsets.all(14),
             child: Column(

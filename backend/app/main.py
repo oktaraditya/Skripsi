@@ -24,6 +24,9 @@ from .security import (camera_by_token, create_access_token, current_user,
 log = logging.getLogger("camcloud")
 logging.basicConfig(level=logging.INFO)
 
+# Sesi /ws/ingest aktif per cam_id -> (WebSocket, Event selesai cleanup)
+_ingest_sessions: dict[int, tuple[WebSocket, asyncio.Event]] = {}
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -335,13 +338,30 @@ async def ingest(ws: WebSocket):
     token = ws.headers.get("x-device-token") or ws.query_params.get("token")
     cam = camera_by_token(token) if token else None
     if cam is None:
+        log.warning("Penolakan /ws/ingest: token perangkat tidak valid atau kosong")
         await ws.close(code=4401)
         return
-    if cam["id"] in recorder.active_cameras:
-        await ws.close(code=4409)  # kamera ini sudah punya koneksi aktif
-        return
+
+    # Jika sesi lama dari kamera yang sama masih menggantung (misal akibat putus sinyal),
+    # tutup koneksi lama dan tunggu cleanup selesai agar tidak tertolak 403 Forbidden saat reconnect.
+    prev = _ingest_sessions.get(cam["id"])
+    if prev is not None:
+        old_ws, old_done = prev
+        log.info("Kamera %s (%s) menyambung ulang; menutup sesi lama...", cam["id"], cam["name"])
+        try:
+            await old_ws.close(code=4000)
+        except Exception:
+            pass
+        try:
+            await asyncio.wait_for(old_done.wait(), timeout=5.0)
+        except asyncio.TimeoutError:
+            log.warning("Timeout menunggu penutupan sesi lama kamera %s", cam["id"])
 
     await ws.accept()
+    done_event = asyncio.Event()
+    session_entry = (ws, done_event)
+    _ingest_sessions[cam["id"]] = session_entry
+
     rec = Recorder(cam_dir(cam["user_id"], cam["id"]))
     await rec.start()
     recorder.active_cameras.add(cam["id"])
@@ -382,10 +402,13 @@ async def ingest(ws: WebSocket):
     except Exception as e:  # noqa: BLE001 - catat apa pun penyebabnya
         reason = f"error: {e!r}"
     finally:
-        recorder.active_cameras.discard(cam["id"])
-        live_hub.publish_status(cam["id"], False)
+        if _ingest_sessions.get(cam["id"]) is session_entry:
+            _ingest_sessions.pop(cam["id"], None)
+            recorder.active_cameras.discard(cam["id"])
+            live_hub.publish_status(cam["id"], False)
         await rec.stop()
         touch(cam["id"])
+        done_event.set()
         dur = time.monotonic() - t_start
         log.info("kamera %s terputus setelah %.1f detik (frame=%d, ditolak=%d, %.1f KB, rata-rata %.1f KB/dtk, "
                  "jeda antar frame terlama %.1f dtk, tulis ke ffmpeg terlama %.0f ms). Alasan: %s",
