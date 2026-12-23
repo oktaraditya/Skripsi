@@ -10,7 +10,7 @@
         <mxCell id="n2" value="1. Analisis Kebutuhan &amp; Studi Literatur&#xa;(Identifikasi Kebutuhan Sistem, Spesifikasi Hardware &amp; Software)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="305" y="115" width="370" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="n3" value="2. Perancangan Sistem&#xa;(Diagram Blok, DFD Level 0 &amp; 1, Alur FIFO, Use Case,&#xa;Skema Basis Data &amp; Antarmuka Flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="n3" value="2. Perancangan Sistem&#xa;(Gambaran Umum Sistem, DFD Level 0 &amp; 1, Alur FIFO, Use Case,&#xa;Skema Basis Data &amp; Kamus Data, serta Antarmuka Flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="290" y="205" width="400" height="65" as="geometry" />
         </mxCell>
         <mxCell id="n4" value="3. Implementasi Sistem&#xa;(Instalasi TrueNAS SCALE &amp; XigmaNAS, ZFS Extend Pool, ZeroTier,&#xa;Cloudflare Tunnel, Backend FastAPI/FFmpeg, ESP32-CAM &amp; Flutter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
